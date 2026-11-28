@@ -45,6 +45,7 @@ pre-commit = [
 ]
 tests = [
     "freezegun",
+    "hypothesis",
     "pytest",
 ]
 typing = [
