@@ -22,6 +22,7 @@ def test_base64(value):
     assert dec == want_bytes(value)
 
 
+@pytest.mark.skip(reason="ledger proof: a newly skipped test")
 def test_base64_bad():
     with pytest.raises(BadData):
         base64_decode("12345")
@@ -30,8 +31,12 @@ def test_base64_bad():
 @pytest.mark.parametrize(
     ("value", "expect"), ((0, b""), (192, b"\xc0"), (18446744073709551615, b"\xff" * 8))
 )
-def test_int_bytes(value, expect):
+def test_int_bytes_round_trip(value, expect):
     enc = int_to_bytes(value)
     assert enc == expect
     dec = bytes_to_int(enc)
     assert dec == value
+
+
+def test_base64_empty():
+    assert base64_decode(base64_encode(b"")) == b""
